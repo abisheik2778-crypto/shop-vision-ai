@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Inventory Management</h1>
+
+{% if is_admin %}
+<div class="panel">
+    <h2>Add New Product <span class="admin-tag">Admin Only</span></h2>
+    <form action="/add_product" method="POST" class="product-form">
+        <input name="product" placeholder="Product Name" required>
+        <input name="category" placeholder="Category" required>
+        <input name="price" type="number" step="0.01" placeholder="Price" required>
+        <input name="cost" type="number" step="0.01" placeholder="Cost" required>
+        <input name="stock" type="number" placeholder="Stock" required>
+        <input name="sold" type="number" placeholder="Sold" value="0">
+        <input name="branch" placeholder="Branch" value="Main">
+        <button>Add Product</button>
+    </form>
+</div>
+{% else %}
+<div class="panel staff-info">
+    🔒 Staff access: You can view inventory only. Add, update and delete are admin-only.
+</div>
+{% endif %}
+
+<div class="panel">
+    <form method="GET" class="search-form">
+        <input name="search" placeholder="Search product/category" value="{{ search }}">
+        <button>Search</button>
+    </form>
+
+    <table>
+        <tr>
+            <th>Product</th><th>Category</th><th>Price</th><th>Cost</th><th>Stock</th><th>Sold</th><th>Status</th><th>ML Demand</th><th>AI Suggestion</th>{% if is_admin %}<th>Admin Action</th>{% endif %}
+        </tr>
+        {% for p in product_rows %}
+        <tr>
+            <td>{{ p.product }}</td>
+            <td>{{ p.category }}</td>
+            <td>₹{{ p.price }}</td>
+            <td>₹{{ p.cost }}</td>
+            <td>{{ p.stock }}</td>
+            <td>{{ p.sold }}</td>
+            <td>
+                {% if p.stock == 0 %}
+                    <span class="danger-text">Out of Stock</span>
+                {% elif p.stock <= 15 %}
+                    <span class="warning-text">Low Stock</span>
+                {% else %}
+                    <span class="success-text">Available</span>
+                {% endif %}
+            </td>
+            <td><span class="demand-badge {{ p.demand_class }}">{{ p.demand }}</span></td>
+            <td>{{ p.suggestion }}</td>
+            {% if is_admin %}
+            <td>
+                <details>
+                    <summary class="btn-small">Edit</summary>
+                    <form action="/update_product/{{ p.id }}" method="POST" class="edit-form">
+                        <input name="product" value="{{ p.product }}" required>
+                        <input name="category" value="{{ p.category }}" required>
+                        <input name="price" type="number" step="0.01" value="{{ p.price }}" required>
+                        <input name="cost" type="number" step="0.01" value="{{ p.cost }}" required>
+                        <input name="stock" type="number" value="{{ p.stock }}" required>
+                        <input name="sold" type="number" value="{{ p.sold }}" required>
+                        <input name="branch" value="{{ p.branch }}" required>
+                        <button>Update</button>
+                    </form>
+                </details>
+                <a class="delete-link" href="/delete_product/{{ p.id }}" onclick="return confirm('Delete this product?')">Delete</a>
+            </td>
+            {% endif %}
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

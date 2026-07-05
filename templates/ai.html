@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>AI Business Assistant 🤖</h1>
+
+<div class="ai-layout">
+
+    <div class="panel">
+
+        <form method="POST">
+
+            <textarea
+                class="ai-question"
+                name="question"
+                placeholder="Ask AI: show best selling product, demand of milk, restock products..."
+                required></textarea>
+
+            <div class="ai-buttons">
+                <button type="button" onclick="startVoice()">🎤 Speak</button>
+                <button type="submit">Ask AI</button>
+            </div>
+
+        </form>
+
+        {% if answer %}
+        <div class="ai-answer">
+            <h3>AI Response</h3>
+            <pre>{{ answer }}</pre>
+        </div>
+        {% endif %}
+
+    </div>
+
+    <div class="panel">
+        <h3>Suggested Questions</h3>
+
+        <p class="suggestion-item">Predict high and low product sales this month</p>
+        <p class="suggestion-item">Which products need reorder?</p>
+        <p class="suggestion-item">Show slow moving products</p>
+        <p class="suggestion-item">Which product gives highest profit?</p>
+        <p class="suggestion-item">Which product is best selling?</p>
+        <p class="suggestion-item">Show demand summary</p>
+        <p class="suggestion-item">Show business health score</p>
+        <p class="suggestion-item">Show AI risk detection</p>
+        <p class="suggestion-item">Show daily business report</p>
+        <p class="suggestion-item">Show customer product recommendation</p>
+    </div>
+
+</div>
+
+{% endblock %}

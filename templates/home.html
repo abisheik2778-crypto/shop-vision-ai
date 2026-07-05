@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ShopVision AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="landing">
+
+    <nav class="landing-nav">
+        <h2>🛒 ShopVision AI</h2>
+        <div>
+            <a href="/">Home</a>
+            <a href="#features">Features</a>
+            <a href="#useful">Useful For</a>
+            <a href="/login" class="nav-btn">Login</a>
+            <a href="/register" class="nav-btn primary">Get Started</a>
+        </div>
+    </nav>
+
+    <section class="hero hero-supermarket">
+        <div class="hero-text">
+            <span class="tag">✨ AI Powered Supermarket Software</span>
+
+            <h1>
+                Smart Supermarket<br>
+                Management<br>
+                <span>System</span>
+            </h1>
+
+            <p>
+                Manage billing, inventory, reports, customers and business growth using
+                AI insights, Machine Learning sales forecast and smart retail analytics.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="/register">Start Project Demo</a>
+                <a href="/login" class="outline">Open Dashboard</a>
+            </div>
+        </div>
+
+        <div class="hero-card business-preview">
+            <h3>Live Business Preview</h3>
+
+            <div class="preview-cards">
+                <div><p>Total Sales</p><h3>₹2,45,680</h3></div>
+                <div><p>Net Profit</p><h3>₹48,760</h3></div>
+                <div><p>Products</p><h3>2400+</h3></div>
+                <div><p>Low Stock</p><h3>14</h3></div>
+            </div>
+
+            <div class="ai-box">
+                🤖 AI Insight: Water Bottle demand may increase next month.
+            </div>
+
+            <div class="mini-chart">
+                <span style="height: 35%"></span>
+                <span style="height: 55%"></span>
+                <span style="height: 45%"></span>
+                <span style="height: 80%"></span>
+                <span style="height: 65%"></span>
+                <span style="height: 90%"></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div><h2>98%</h2><p>Prediction Accuracy</p></div>
+        <div><h2>2400+</h2><p>Products Managed</p></div>
+        <div><h2>1800+</h2><p>Happy Customers</p></div>
+        <div><h2>40%</h2><p>Profit Growth</p></div>
+    </section>
+
+    <section id="features" class="features">
+        <h2>Powerful Features For Supermarket Growth</h2>
+        <p>Complete AI powered billing, inventory and analytics platform.</p>
+
+        <div class="feature-grid">
+            <div><h3>🧾 Smart Billing</h3><p>Multi-product billing, GST calculation, invoice generation and print support.</p></div>
+            <div><h3>📦 Inventory Control</h3><p>Stock tracking, low stock alerts, dead stock detection and admin product control.</p></div>
+            <div><h3>🤖 AI Assistant</h3><p>Ask business questions about sales, stock, profit, demand and reorder suggestions.</p></div>
+            <div><h3>📈 ML Forecast</h3><p>Linear Regression model predicts future sales from supermarket sales data.</p></div>
+            <div><h3>🧠 Demand Analysis</h3><p>Products are classified into High, Medium and Low demand categories.</p></div>
+            <div><h3>📊 Reports</h3><p>Monthly reports, CSV export, bill history and performance analytics.</p></div>
+        </div>
+    </section>
+
+    <section class="trusted-section">
+        <h2>Recognized & Designed For</h2>
+        <p>Built as a real-world AI and ML internship project for modern retail management.</p>
+
+        <div class="trusted-grid">
+            <div><h3>🎓 College Project</h3><p>Suitable for internship, viva, report and academic demonstration.</p></div>
+            <div><h3>🏪 Retail Shops</h3><p>Useful for small shops, grocery stores and supermarket billing workflow.</p></div>
+            <div><h3>💼 Portfolio</h3><p>Shows Flask, SQLite, ML, analytics, dashboard and deployment skills.</p></div>
+        </div>
+    </section>
+
+    <section id="useful" class="features useful-section">
+        <h2>Useful For</h2>
+        <p>ShopVision AI helps manage daily supermarket business operations.</p>
+
+        <div class="feature-grid">
+            <div><h3>Stock Planning</h3><p>Identify low stock and high demand products before shortage happens.</p></div>
+            <div><h3>Profit Analysis</h3><p>Understand best selling, high profit and slow moving products.</p></div>
+            <div><h3>Sales Decisions</h3><p>Use dashboard and AI suggestions to make better business decisions.</p></div>
+        </div>
+    </section>
+
+    <section id="reviews" class="reviews-section">
+        <h2>What Users Say</h2>
+        <p>Designed to feel like a real supermarket business software.</p>
+
+        <div class="review-grid">
+            <div class="review-card">
+                <h3>Ramesh Kumar</h3>
+                <p>Supermarket Owner</p>
+                <p>“Billing and inventory became very easy. AI suggestions helped reduce low stock issues.”</p>
+                <b>⭐⭐⭐⭐⭐</b>
+            </div>
+
+            <div class="review-card">
+                <h3>Lakshmi Priya</h3>
+                <p>Grocery Store Owner</p>
+                <p>“The dashboard looks professional and sales prediction is useful for planning stock.”</p>
+                <b>⭐⭐⭐⭐⭐</b>
+            </div>
+
+            <div class="review-card">
+                <h3>Arun Kumar</h3>
+                <p>Retail Manager</p>
+                <p>“Reports, customer analytics and invoice download make this feel like real business software.”</p>
+                <b>⭐⭐⭐⭐⭐</b>
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter final-cta">
+        <h2>Ready to Manage Your Supermarket Smarter?</h2>
+        <p>Start using AI powered billing, inventory and analytics in one platform.</p>
+
+        <div class="hero-buttons center-buttons">
+            <a href="/register">Create Account</a>
+            <a href="/login" class="outline dark-outline">Login</a>
+        </div>
+    </section>
+
+    <footer>
+        <h3>🛒 ShopVision AI</h3>
+        <p>AI Powered Supermarket Management & Business Intelligence Platform</p>
+        <p>support@shopvisionai.com</p>
+    </footer>
+
+</div>
+
+</body>
+</html>

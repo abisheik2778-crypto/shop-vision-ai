@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Dashboard</h1>
+
+<div class="cards">
+    <div class="card"><p>Total Sales</p><h2>₹{{ total_sales }}</h2></div>
+    <div class="card"><p>Gross Profit</p><h2>₹{{ gross_profit }}</h2></div>
+    <div class="card"><p>Expenses</p><h2>₹{{ expenses }}</h2></div>
+    <div class="card"><p>Net Profit</p><h2>₹{{ net_profit }}</h2></div>
+    <div class="card"><p>Products</p><h2>{{ products_count }}</h2></div>
+    <div class="card"><p>Bills</p><h2>{{ bills_count }}</h2></div>
+    <div class="card"><p>Low Stock</p><h2>{{ low_stock }}</h2></div>
+    <div class="card"><p>Dead Stock</p><h2>{{ dead_stock }}</h2></div>
+    <div class="card"><p>Best Selling</p><h2>{{ best_product }}</h2></div>
+    <div class="card"><p>ML Future Sales</p><h2>{{ future_sales }} units</h2></div>
+    <div class="card"><p>Profit Margin</p><h2>{{ profit_margin }}%</h2></div>
+    <div class="card"><p>High Demand</p><h2>{{ high_demand }}</h2></div>
+    <div class="card killer-card"><p>Business Health</p><h2>{{ health_score }}/100</h2><small>{{ business_mood }}</small></div>
+    <div class="card killer-card"><p>Growth Gauge</p><h2>{{ growth_score }}%</h2><small>{{ health_status }}</small></div>
+    <div class="card killer-card"><p>Profit Prediction</p><h2>₹{{ predicted_profit }}</h2><small>Smart Profit Meter</small></div>
+</div>
+
+<div class="grid-two killer-grid">
+    <div class="panel health-panel">
+        <h2>🧠 AI Business Health Score</h2>
+        <div class="score-circle" style="--score: {{ health_score }}">
+            <span>{{ health_score }}</span>
+            <small>/100</small>
+        </div>
+        <h3>{{ business_mood }}</h3>
+        <p>Status: <b>{{ health_status }}</b></p>
+    </div>
+
+    <div class="panel">
+        <h2>⚠️ AI Risk Detection</h2>
+        {% for risk in risk_alerts %}
+        <div class="risk-line">{{ risk }}</div>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="grid-two killer-grid">
+    <div class="panel chart-panel">
+        <h2>📈 Business Growth Gauge</h2>
+        <canvas id="growthGaugeChart" data-score="{{ growth_score }}"></canvas>
+    </div>
+
+    <div class="panel chart-panel">
+        <h2>💰 Smart Profit Prediction Meter</h2>
+        <canvas id="profitMeterChart" data-profit="{{ profit_meter }}"></canvas>
+        <div class="forecast-box">Predicted profit: <b>₹{{ predicted_profit }}</b></div>
+    </div>
+</div>
+
+<div class="panel">
+    <h2>📄 AI Daily Business Report</h2>
+    {% for line in daily_report %}
+    <div class="report-line">{{ line }}</div>
+    {% endfor %}
+</div>
+
+<div class="grid-two">
+    <div class="panel chart-panel">
+        <h2>📈 AI Sales Forecast Graph</h2>
+        <canvas id="salesBarChart"
+            data-labels='[{% for item in chart_data %}"{{ item["product"] }}"{% if not loop.last %},{% endif %}{% endfor %}]'
+            data-values='[{% for item in chart_data %}{{ item["sold"] }}{% if not loop.last %},{% endif %}{% endfor %}]'>
+        </canvas>
+        <div class="forecast-box">
+            🤖 ML Prediction: Future sales may reach <b>{{ future_sales }}</b> units.
+        </div>
+    </div>
+
+    <div class="panel chart-panel">
+        <h2>🥧 Sales Share</h2>
+        <canvas id="salesDonutChart"
+            data-labels='[{% for item in chart_data %}"{{ item["product"] }}"{% if not loop.last %},{% endif %}{% endfor %}]'
+            data-values='[{% for item in chart_data %}{{ item["sold"] }}{% if not loop.last %},{% endif %}{% endfor %}]'>
+        </canvas>
+    </div>
+</div>
+
+<div class="grid-two">
+    <div class="panel">
+        <h2>🤖 AI Business Suggestions</h2>
+        {% for insight in ai_insights %}
+        <div class="alert-line">💡 {{ insight }}</div>
+        {% endfor %}
+        {% for p in low_products %}
+        <div class="alert-line">⚠️ Restock <b>{{ p["product"] }}</b> — Current Stock: {{ p["stock"] }}</div>
+        {% endfor %}
+    </div>
+
+    <div class="panel">
+        <h2>🧠 ML Demand Summary</h2>
+        <div class="summary-list">
+            <p>🔥 High Demand Products: <b>{{ high_demand }}</b></p>
+            <p>⚖️ Medium Demand Products: <b>{{ medium_demand }}</b></p>
+            <p>🐢 Low Demand Products: <b>{{ low_demand }}</b></p>
+            <p>✅ Current profit margin: <b>{{ profit_margin }}%</b></p>
+        </div>
+    </div>
+</div>
+
+<div class="panel">
+    <h2>📦 Product Demand Classification</h2>
+    <table>
+        <tr>
+            <th>Product</th>
+            <th>Sold</th>
+            <th>Stock</th>
+            <th>ML Demand</th>
+            <th>AI Suggestion</th>
+        </tr>
+        {% for p in ml_products %}
+        <tr>
+            <td>{{ p.product }}</td>
+            <td>{{ p.sold }}</td>
+            <td>{{ p.stock }}</td>
+            <td><span class="demand-badge {{ p.demand_class }}">{{ p.demand }}</span></td>
+            <td>{{ p.suggestion }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+{% endblock %}
